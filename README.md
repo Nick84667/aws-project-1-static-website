@@ -34,3 +34,5 @@ Optional hardening (e.g., AWS WAF) is not enabled by default due to additional c
 ## Roadmap (next iteration)
 - Rebuild the same architecture using Infrastructure as Code (Terraform/CDK).
 - Add automated deployment (CI/CD) and observability (metrics/logs).
+
+

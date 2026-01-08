@@ -1,0 +1,30 @@
+
+# OS / IDE
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+*.crt
+*.p12
+
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+*.auto.tfvars
+
+# Build / deps / logs
+dist/
+build/
+node_modules/
+__pycache__/
+.venv/
+venv/
+*.log

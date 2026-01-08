@@ -1,0 +1,341 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nicola Puoti — AWS Cloud Portfolio</title>
+  <meta name="description" content="AWS portfolio: 5 end-to-end projects from beginner to advanced (S3+CloudFront, 3-tier, Serverless, Event-Driven, Containers). Built with a production-ready mindset." />
+  <meta name="theme-color" content="#0b1020" />
+
+  <style>
+    :root{
+      --bg:#0b1020; --card:#111a33; --muted:#a9b4d0; --text:#e9eeff;
+      --brand:#6ae4ff; --brand2:#8b5cf6; --ok:#22c55e; --warn:#fbbf24;
+      --border:rgba(255,255,255,.10);
+      --shadow: 0 18px 60px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background: radial-gradient(1200px 600px at 15% 10%, rgba(106,228,255,.20), transparent 60%),
+                  radial-gradient(900px 500px at 80% 20%, rgba(139,92,246,.18), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.55;
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:1100px; margin:0 auto; padding:28px 18px 64px}
+    header{
+      display:flex; gap:18px; align-items:center; justify-content:space-between;
+      position:sticky; top:0; z-index:10; padding:14px 0;
+      backdrop-filter: blur(10px);
+    }
+    .logo{display:flex; align-items:center; gap:12px}
+    .badge{
+      width:38px; height:38px; border-radius:12px;
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      box-shadow: var(--shadow);
+    }
+    nav{display:flex; gap:14px; flex-wrap:wrap; justify-content:flex-end}
+    nav a{
+      font-size:14px; color:var(--muted);
+      padding:8px 10px; border-radius:12px;
+      border:1px solid transparent;
+    }
+    nav a:hover{border-color:var(--border); background:rgba(255,255,255,.04); color:var(--text)}
+    .hero{
+      display:grid; grid-template-columns: 1.15fr .85fr; gap:18px; align-items:stretch;
+      margin-top:10px;
+    }
+    @media (max-width: 880px){
+      .hero{grid-template-columns:1fr}
+      header{position:static}
+    }
+    .panel{
+      background: rgba(17,26,51,.72);
+      border:1px solid var(--border);
+      border-radius:18px;
+      box-shadow: var(--shadow);
+      padding:22px;
+    }
+    .kicker{
+      display:inline-flex; gap:10px; align-items:center;
+      font-size:13px; color:var(--muted);
+      padding:6px 10px; border:1px solid var(--border); border-radius:999px;
+      background:rgba(255,255,255,.03)
+    }
+    .dot{width:8px; height:8px; border-radius:999px; background:var(--ok)}
+    h1{margin:12px 0 10px; font-size:38px; line-height:1.15}
+    .sub{color:var(--muted); margin:0 0 18px}
+    .cta{display:flex; gap:12px; flex-wrap:wrap; margin-top:16px}
+    .btn{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 14px; border-radius:14px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      color:var(--text); font-weight:700; font-size:14px;
+      transition: transform .12s ease;
+    }
+    .btn.primary{
+      border:none;
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      color:#0a0f1f;
+    }
+    .btn:hover{transform: translateY(-1px)}
+    .grid{
+      display:grid; grid-template-columns: repeat(3, 1fr); gap:14px; margin-top:16px;
+    }
+    @media (max-width: 980px){ .grid{grid-template-columns: repeat(2, 1fr)} }
+    @media (max-width: 620px){ .grid{grid-template-columns: 1fr} }
+    .card{
+      padding:16px;
+      background: rgba(17,26,51,.62);
+      border:1px solid var(--border);
+      border-radius:16px;
+    }
+    .tagrow{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+    .tag{
+      font-size:12px; color:var(--muted);
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      padding:4px 8px; border-radius:999px;
+    }
+    .title{display:flex; align-items:center; justify-content:space-between; gap:12px}
+    .pill{
+      font-size:12px; padding:4px 10px; border-radius:999px;
+      background: rgba(34,197,94,.12); border:1px solid rgba(34,197,94,.25); color:#b8ffd0;
+      white-space:nowrap;
+    }
+    .pill.mid{background: rgba(251,191,36,.12); border-color: rgba(251,191,36,.25); color:#fff2c5;}
+    .pill.adv{background: rgba(139,92,246,.14); border-color: rgba(139,92,246,.28); color:#e6dcff;}
+    section{margin-top:22px}
+    h2{margin:0 0 10px; font-size:22px}
+    .two{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+    @media (max-width: 880px){ .two{grid-template-columns:1fr} }
+    .small{color:var(--muted); font-size:14px}
+    footer{margin-top:40px; color:var(--muted); font-size:13px; text-align:center}
+    code.inline{background:rgba(255,255,255,.06); padding:2px 6px; border-radius:8px; border:1px solid var(--border)}
+    .list{margin:10px 0 0; padding-left:18px}
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <header>
+      <div class="logo">
+        <div class="badge" aria-hidden="true"></div>
+        <div>
+          <div style="font-weight:900">Nicola Puoti</div>
+          <div class="small">AWS Cloud Portfolio • 5 Projects Path</div>
+        </div>
+      </div>
+      <nav>
+        #projectsProjects</a>
+        #skillsSkills</a>
+        #approachApproach</a>
+        #contactContact</a>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <div class="panel">
+        <div class="kicker"><span class="dot"></span> Live on <b>S3 + CloudFront</b> (Free Tier-friendly)</div>
+        <h1>Interview‑ready AWS projects<br/>from beginner to advanced</h1>
+        <p class="sub">
+          This website is itself a real AWS project: static hosting on S3 and global delivery via CloudFront,
+          documented with a production‑ready mindset (secure origin, caching, HTTPS). Below you’ll find a curated
+          5‑project roadmap designed to showcase core AWS architecture and delivery skills.
+        </p>
+
+        <div class="cta">
+          #projects🚀 Explore projects</a>
+          https://github.com/Nick846672💻 GitHub</a>
+          #contact✉️ Contact</a>
+        </div>
+
+        <div class="tagrow">
+          <span class="tag">S3</span><span class="tag">CloudFront</span><span class="tag">IAM</span>
+          <span class="tag">VPC</span><span class="tag">RDS</span><span class="tag">Lambda</span>
+          <span class="tag">API Gateway</span><span class="tag">DynamoDB</span><span class="tag">SNS/SQS</span>
+          <span class="tag">ECS/EKS</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Quick snapshot</h2>
+
+        <div class="card">
+          <div class="title">
+            <div style="font-weight:800">Project 1 — Static Website Hosting</div>
+            <span class="pill">Beginner</span>
+          </div>
+          <p class="small" style="margin:8px 0 0">
+            S3 as origin, CloudFront CDN, HTTPS, caching, and secure origin access (best practices).
+          </p>
+          <p class="small" style="margin:10px 0 0">
+            Repo: <code class="inline">aws-project-1-static-website</code>
+          </p>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <div class="title">
+            <div style="font-weight:800">5‑project roadmap</div>
+            <span class="pill mid">In progress</span>
+          </div>
+          <ul class="small list">
+            <li>Project 1: Live ✅</li>
+            <li>Project 2: Three‑tier web app ⏳</li>
+            <li>Project 3: Serverless app ⏳</li>
+            <li>Project 4: Event‑driven app ⏳</li>
+            <li>Project 5: Containerized microservices ⏳</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <p class="small">
+        Each project lives in its own GitHub repository with an architecture diagram, step‑by‑step notes,
+        validation checklist, screenshots, and later an Infrastructure‑as‑Code (Terraform/CDK) version.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <div class="title">
+            <div style="font-weight:900">1) Static Website Hosting</div>
+            <span class="pill">Beginner</span>
+          </div>
+          <p class="small">S3 + CloudFront, caching, secure origin access, HTTPS (custom domain optional).</p>
+          <div class="tagrow">
+            <span class="tag">S3</span><span class="tag">CloudFront</span><span class="tag">CDN</span>
+          </div>
+          <div class="cta" style="margin-top:12px">
+            https://github.com/Nick846672/aws-project-1-static-websiteRepo</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="title">
+            <div style="font-weight:900">2) Three‑Tier Web Application</div>
+            <span class="pill mid">Intermediate</span>
+          </div>
+          <p class="small">VPC + subnets, ALB, Auto Scaling (EC2), and RDS for a classic enterprise architecture.</p>
+          <div class="tagrow">
+            <span class="tag">VPC</span><span class="tag">EC2</span><span class="tag">ALB</span><span class="tag">RDS</span>
+          </div>
+          <div class="cta" style="margin-top:12px">
+            https://github.com/Nick846672/aws-project-2-three-tier-webappRepo</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="title">
+            <div style="font-weight:900">3) Serverless Application</div>
+            <span class="pill mid">Intermediate</span>
+          </div>
+          <p class="small">API Gateway + Lambda + DynamoDB + Cognito for a scalable, pay‑per‑use backend.</p>
+          <div class="tagrow">
+            <span class="tag">Lambda</span><span class="tag">API GW</span><span class="tag">DynamoDB</span><span class="tag">Cognito</span>
+          </div>
+          <div class="cta" style="margin-top:12px">
+            https://github.com/Nick846672/aws-project-3-serverless-appRepo</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="title">
+            <div style="font-weight:900">4) Event‑Driven Application</div>
+            <span class="pill mid">Intermediate</span>
+          </div>
+          <p class="small">SNS + SQS + Lambda, DLQs, retries, filtering, and idempotency patterns.</p>
+          <div class="tagrow">
+            <span class="tag">SNS</span><span class="tag">SQS</span><span class="tag">DLQ</span><span class="tag">Lambda</span>
+          </div>
+          <div class="cta" style="margin-top:12px">
+            https://github.com/Nick846672/aws-project-4-event-driven-appRepo</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="title">
+            <div style="font-weight:900">5) Containerized Microservices</div>
+            <span class="pill adv">Advanced</span>
+          </div>
+          <p class="small">Docker + ECR + ECS/EKS, scaling, networking, and load balancing.</p>
+          <div class="tagrow">
+            <span class="tag">Docker</span><span class="tag">ECR</span><span class="tag">ECS/EKS</span>
+          </div>
+          <div class="cta" style="margin-top:12px">
+            https://github.com/Nick846672/aws-project-5-containerized-microservicesRepo</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="title">
+            <div style="font-weight:900">Portfolio Index Repo</div>
+            <span class="pill">Meta</span>
+          </div>
+          <p class="small">A single hub repository linking all projects and explaining the roadmap.</p>
+          <div class="cta" style="margin-top:12px">
+            https://github.com/Nick846672/aws-portfolio-indexRepo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="two">
+      <div class="card">
+        <h2>Skills</h2>
+        <ul class="small list">
+          <li>Core AWS: IAM, security fundamentals, best practices</li>
+          <li>CDN, caching, invalidations (CloudFront)</li>
+          <li>Compute: EC2, Lambda, containers (ECS/EKS)</li>
+          <li>Data: RDS, DynamoDB</li>
+          <li>Messaging: SNS, SQS, DLQs, retries, idempotency</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Tooling</h2>
+        <ul class="small list">
+          <li>AWS Console (first implementation)</li>
+          <li>AWS CLI (upload + cache invalidation)</li>
+          <li>IaC next: Terraform / AWS CDK</li>
+          <li>Observability next: CloudWatch metrics/logs</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="approach" class="card">
+      <h2>Approach</h2>
+      <p class="small">
+        <b>Step 1:</b> Build via AWS Console to understand services and configuration options.<br/>
+        <b>Step 2:</b> Document clearly (README, architecture diagram, screenshots, validation).<br/>
+        <b>Step 3:</b> Rebuild with Infrastructure as Code (Terraform/CDK) and add observability.
+      </p>
+    </section>
+
+    <section id="contact" class="card">
+      <h2>Contact</h2>
+      <p class="small">
+        Email: <b>REPLACE_WITH_YOUR_EMAIL</b> • LinkedIn: <b>REPLACE_WITH_LINKEDIN_URL</b> • GitHub: <b>Nick846672</b>
+      </p>
+      <p class="small">
+        For full implementation details, open any repository (architecture, steps, validation notes, screenshots).
+      </p>
+    </section>
+
+    <footer>
+      © <span id="y"></span> Nicola Puoti — AWS Cloud Portfolio
+    </footer>
+
+  </div>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+
